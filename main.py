@@ -25,20 +25,16 @@ def j(q,a,c,o,e,T,C,O,k,p,n):
   else:j(l,a,d,o&~(1<<m),e&~(1<<m),T,C,O,k,w,n+1)
  if not b and c:O.append(a|q<<5|c<<10|p<<43|n<<83)
 def g(B,W,K,s):
- U=B if s==0 else W;E=W if s==0 else B;O=B|W;C=15<<28 if s==0 else 15;Y2=[]
+ U=B if s==0 else W;E=W if s==0 else B;O=B|W;C=15<<28 if s==0 else 15;Y2=[];P=[]
  m=U
  while m:
   b=m&-m;q=b.bit_length()-1;m^=b;k=K>>q&1
   j(q,q,0,O&~b,E,K1 if k else B1 if s==0 else W1,C,Y2,k,q,1)
- if Y2:return Y2,1
- m=U
- while m:
-  b=m&-m;q=b.bit_length()-1;m^=b;k=K>>q&1
   for d in((0,1,2,3) if k else (0,1) if s==0 else (2,3)):
    x=S[q][d]
    if x>=0 and not O>>x&1:
-    y=q|x<<5;Y2.append(y|(1<<42 if not k and C>>x&1 else 0)|y<<43|2<<83)
- return Y2,0
+    y=q|x<<5;P.append(y|(1<<42 if not k and C>>x&1 else 0)|y<<43|2<<83)
+ return (Y2,1) if Y2 else (P,0)
 def h(B,W,K,s,v):
  f=v&31;e=v>>5&31;w=v>>10&J;z=v>>42&1
  if s==0:B=B&~(1<<f)|1<<e;B&=~w;W&=~w
@@ -108,7 +104,7 @@ def C(B,W,K,u,q,z):
  global N,D
  M,i=g(B,W,K,u)
  if len(M)==1:return M[0]
- D=7000 if z<=20 else 4500
+ D=8000 if z<=20 else 5200
  o(M,None,0,K);b=M[0];N=0
  for d in range(1,16):
   try:
